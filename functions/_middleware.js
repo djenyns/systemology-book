@@ -7,6 +7,6 @@ export async function onRequest(context) {
   const { request } = context;
   if (request.headers.get("cf-worker")) return context.next();
   const url = new URL(request.url);
-  if (!url.hostname.endsWith("systemology-book.pages.dev")) return context.next();
+  if (url.hostname !== "systemology-book.pages.dev") return context.next();
   return Response.redirect("https://www.systemology.com/pdf" + url.pathname + url.search, 301);
 }
